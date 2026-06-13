@@ -13,10 +13,10 @@ module.exports.createPet = (req, res) => {
   // If name is missing, send a 400 response with an error message
   // Otherwise, create the pet and send a 201 response
   const { name } = req.body
-  const createPet = petModel.create(name)
-  if(!createPet) {
-    res.status(400).send({ message: 'Please input name'})
+    if(!name) {
+    return res.status(400).send({ message: 'Please input name'})
   }
+  const createPet = petModel.create(name)
   res.status(201).send(createPet);
 };
 
@@ -32,7 +32,7 @@ module.exports.getPet = (req, res) => {
   const { id } = req.params;
   const findPet = petModel.find(Number(id));
   if (!findPet) {
-    res.status(404).send({ message: `No pet with id - ${id}` })
+    return res.status(404).send({ message: `No pet with id - ${id}` })
   };
   res.send(findPet);
 };
@@ -45,11 +45,11 @@ module.exports.updatePet = (req, res) => {
   const { id } = req.params;
   const { name } = req.body;
   const updatePet = petModel.update(Number(id), name);
-  if (!id) {
-    res.status(404).send({ message: `No pet with id - ${id}` })
+  if (!updatePet) {
+    return res.status(404).send({ message: `No pet with id - ${id}` })
   };
   if (!name) {
-    res.status(400).send({ message: 'Please input name'})
+    return res.status(400).send({ message: 'Please input name'})
   };
   res.send(updatePet);
 };
@@ -61,7 +61,7 @@ module.exports.destroyPet = (req, res) => {
   const { id } = req.params
   const deletePet = petModel.destroy(Number(id))
   if (!deletePet) {
-    res.status(404).send({ message: `No pet with id - ${id}` })
+    return res.status(404).send({ message: `No pet with id - ${id}` })
   }
   res.send(deletePet);
 };

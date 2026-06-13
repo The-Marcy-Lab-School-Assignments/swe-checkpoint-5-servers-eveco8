@@ -37,7 +37,7 @@ module.exports.find = (id) => {
 module.exports.update = (id, newName) => {
     const updatePet = pets.find(pet => pet.id === id)
     if(!updatePet) return null
-    pets.name = newName
+    updatePet.name = newName
     return {...updatePet}
 }
 
@@ -46,7 +46,7 @@ module.exports.update = (id, newName) => {
 module.exports.destroy = (id) => {
     const findPet = pets.find(pet => pet.id === id)
     const deletePet = pets.indexOf(findPet)
-    if (!deletePet) return null
-    pets.slice(findPet, 1)
+    if (!findPet) return null
+    pets.splice(deletePet, 1)
     return {...findPet}
 }
